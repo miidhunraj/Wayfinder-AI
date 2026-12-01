@@ -1,44 +1,188 @@
 # Wayfinder AI — Travel Disruption Recovery
 
-Hackathon prototype for **PS 4.1: AI Agent for Travel Disruption Recovery**.
+**Hackathon Project | PS 4.1: AI Agent for Travel Disruption Recovery**
 
-Wayfinder simulates travel disruptions, matches them to reservations, ranks alternatives against traveller constraints, and creates a recovery itinerary with actions for the traveller.
+Wayfinder AI is a hackathon-developed travel disruption recovery prototype designed to help travellers respond to unexpected changes in their journeys.
 
-## Features
+The application simulates travel disruptions, identifies affected reservations, evaluates alternative travel options against traveller preferences and constraints, and generates a recovery itinerary with recommended actions.
 
-- Dashboard for flight, train, and hotel bookings.
-- Disruption simulator for delays, cancellations, overbooking, weather, and operational issues.
-- Booking matching by travel type, route/city, and date.
-- Constraint-based alternative ranking using additional budget, arrival-delay tolerance, inventory, and overnight preferences.
-- Recovery proposal with a recommended option, up to two alternatives, rationale, extra cost, and next action.
-- Demo acceptance state and copyable itinerary.
-- Persistent demo state stored in `data/demo_data.json`.
-- Reset button to restore the sample journey.
+Instead of simply notifying travellers about a disruption, Wayfinder focuses on helping them understand their available alternatives and choose a suitable recovery plan.
 
-## Technology
+## Project Overview
 
-- Python 3.10+
-- Flask
-- HTML, CSS, vanilla JavaScript
-- JSON file persistence (no database installation required)
+Travel disruptions such as flight cancellations, delays, overbooking, weather conditions, and operational issues can make it difficult for travellers to manage their journeys.
 
-## Run locally
+Wayfinder AI addresses this problem through a constraint-based recovery decision engine that evaluates available alternatives and produces an explainable recovery proposal.
 
-### Windows (PowerShell)
+**Hackathon Problem Statement:** PS 4.1 — AI Agent for Travel Disruption Recovery
+
+**Project Type:** Hackathon Prototype
+
+**Application:** Web-Based Travel Recovery Assistant
+
+## Key Features
+
+### 1. Travel Booking Dashboard
+- Dashboard for flight, train, and hotel reservations.
+- View upcoming journeys and sample bookings.
+- Centralized overview of travel information.
+
+### 2. Travel Disruption Simulator
+Simulate different travel disruption scenarios:
+
+- Flight delays.
+- Flight cancellations.
+- Overbooking.
+- Weather-related disruptions.
+- Operational issues.
+
+Users can create simulated disruption events and identify affected reservations.
+
+### 3. Automatic Booking Matching
+The application identifies relevant reservations using:
+- Travel type.
+- Route or destination city.
+- Travel date.
+
+Affected bookings are marked as disrupted.
+
+### 4. Constraint-Based Alternative Ranking
+
+Wayfinder evaluates alternative travel options based on traveller requirements and constraints.
+
+The decision engine considers:
+
+- Additional travel budget.
+- Acceptable arrival delay.
+- Alternative inventory availability.
+- Overnight travel preferences.
+- Route and travel date compatibility.
+
+Eligible alternatives are ranked to identify suitable recovery options.
+
+### 5. Recovery Plan Generation
+
+For each disruption, the application generates a recovery proposal containing:
+
+- Recommended alternative.
+- Up to two additional alternatives.
+- Explanation of the recommendation.
+- Additional estimated cost.
+- Next recommended action.
+
+This helps travellers understand not only which option was selected, but also why it was selected.
+
+### 6. Interactive Recovery Management
+- Accept a proposed recovery plan in demo mode.
+- Copy the generated travel itinerary.
+- View updated demo state.
+- Reset the application to its original sample journey.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.10+ | Application backend |
+| Flask | Web framework and API |
+| HTML5 | Frontend structure |
+| CSS3 | Interface styling |
+| Vanilla JavaScript | Frontend interactions |
+| JSON | Local data persistence |
+
+## System Architecture
+
+The application uses a lightweight Flask backend with a browser-based frontend.
+
+```text
+Wayfinder AI
+│
+├── app.py
+│
+├── requirements.txt
+│
+├── data/
+│   └── demo_data.json
+│
+├── static/
+│   ├── app.js
+│   └── style.css
+│
+├── templates/
+│   └── index.html
+│
+└── README.md
+```
+
+### Architecture Components
+
+- **Flask Backend:** Handles application routes, disruption creation, booking matching, and recovery-plan generation.
+- **Frontend:** Provides the dashboard, disruption simulator, and recovery proposal interface.
+- **Decision Engine:** Filters and ranks alternatives using traveller constraints.
+- **JSON Storage:** Maintains persistent demo data without requiring a separate database installation.
+
+## How It Works
+
+```text
+Traveller's Bookings
+        |
+        v
+Simulate Travel Disruption
+        |
+        v
+Detect Affected Reservations
+        |
+        v
+Match Relevant Bookings
+        |
+        v
+Evaluate Alternative Options
+        |
+        v
+Apply Traveller Constraints
+        |
+        v
+Rank Eligible Alternatives
+        |
+        v
+Generate Recovery Proposal
+        |
+        v
+Review and Accept (Demo Mode)
+        |
+        v
+Update Local Demo State
+```
+
+## Local Installation & Setup
+
+### Requirements
+- Python 3.10 or later.
+- pip.
+- A web browser.
+
+### Windows — PowerShell
 
 ```powershell
 cd travel_recovery_agent
+
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
+
 python app.py
 ```
 
-If PowerShell blocks activation, use Command Prompt:
+If PowerShell blocks virtual environment activation, use Command Prompt:
 
 ```bat
+cd travel_recovery_agent
+
+py -m venv .venv
 .venv\Scripts\activate.bat
+
 pip install -r requirements.txt
+
 python app.py
 ```
 
@@ -46,38 +190,58 @@ python app.py
 
 ```bash
 cd travel_recovery_agent
+
 python3 -m venv .venv
 source .venv/bin/activate
+
 pip install -r requirements.txt
+
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+### Access the Application
 
-## Suggested demo script (2–3 minutes)
+Open the following address in your browser:
 
-1. Show the upcoming journey and four sample bookings.
-2. In **Disruption simulator**, choose `Flight`, select Bengaluru → Chennai (or Bengaluru → Mumbai), and use the displayed travel date.
-3. Click **Detect affected bookings**. The app matches the disruption to relevant reservations and marks them disrupted.
-4. Click **Build recovery plan** on the new event.
-5. Explain that the decision engine filters by route, date, available inventory, extra budget, arrival tolerance, and overnight preference, then ranks eligible options.
-6. Review the recommended alternative, rationale, extra cost, and fallback options.
-7. Copy the itinerary or click **Accept proposal (demo)** to show the proposed state change.
-8. Use **Reset demo data** before another demo run.
+```text
+http://127.0.0.1:5000
+```
 
-For a train scenario, choose Mumbai → Pune. For a hotel scenario, choose Pune. The demo includes a Bengaluru → Chennai booking and sample replacement flights.
+The application initializes its sample data automatically on the first run.
 
-## API endpoints
+## Demo Workflow
+
+The following scenario demonstrates the application's main functionality.
+
+1. Open the dashboard and review the upcoming journey and sample bookings.
+2. Open the Disruption Simulator.
+3. Select `Flight` as the disruption type.
+4. Choose Bengaluru → Chennai or Bengaluru → Mumbai.
+5. Select the displayed travel date and a disruption reason.
+6. Click **Detect affected bookings**.
+7. Select **Build recovery plan** for the newly created disruption.
+8. Review the recommended alternative, additional cost, explanation, and fallback options.
+9. Copy the itinerary or select **Accept proposal (demo)**.
+10. Use **Reset demo data** to restore the original sample journey.
+
+Additional demo scenarios:
+
+- **Train:** Mumbai → Pune.
+- **Hotel:** Pune.
+
+## API Documentation
+
+The Flask application exposes the following API endpoints:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/state` | Read current bookings, disruptions, alternatives, and plans |
-| `POST` | `/api/disruptions` | Create a simulated disruption and identify affected bookings |
-| `POST` | `/api/recover/<disruption_id>` | Generate a constraint-based recovery proposal |
-| `POST` | `/api/confirm/<plan_id>` | Mark the plan accepted in demo mode |
-| `POST` | `/api/reset` | Restore sample data |
+| GET | `/api/state` | Retrieve current bookings, disruptions, alternatives, and recovery plans |
+| POST | `/api/disruptions` | Create a simulated disruption and identify affected bookings |
+| POST | `/api/recover/<disruption_id>` | Generate a constraint-based recovery proposal |
+| POST | `/api/confirm/<plan_id>` | Accept a recovery plan in demo mode |
+| POST | `/api/reset` | Restore the original sample data |
 
-### Example: create a flight disruption
+### Example: Create a Flight Disruption
 
 ```json
 {
@@ -89,33 +253,55 @@ For a train scenario, choose Mumbai → Pune. For a hotel scenario, choose Pune.
 }
 ```
 
-Replace `YYYY-MM-DD` with the date shown in the dashboard.
+Replace `YYYY-MM-DD` with the travel date displayed in the dashboard.
 
-## Important prototype limitations
+## Important Prototype Limitations
 
-- **Disruptions are simulated**, not detected from live airline, railway, hotel, or flight-tracking feeds.
-- Alternatives are sample records, not live availability or live prices.
-- The “AI decision engine” is an explainable, deterministic ranking engine. It is not connected to an LLM or external agent framework.
-- Accepting a plan only updates the local demo state. It does not cancel, rebook, charge, or contact a provider.
-- Data is stored in a local JSON file and is intended for a single-user demo, not concurrent production use.
-- Do not enter real passenger or payment data.
+Wayfinder AI was developed as a hackathon prototype to demonstrate the travel disruption recovery workflow.
 
-## Project structure
+The following limitations are important:
 
-```text
-travel_recovery_agent/
-├── app.py
-├── requirements.txt
-├── README.md
-├── data/
-│   └── demo_data.json       # created automatically on first run
-├── static/
-│   ├── app.js
-│   └── style.css
-└── templates/
-    └── index.html
-```
+- **Simulated disruptions:** The application does not connect to live airline, railway, hotel, or flight-tracking feeds.
+- **Sample alternatives:** Available alternatives are sample records, not live inventory or real-time prices.
+- **Deterministic decision engine:** The recovery engine uses an explainable, deterministic ranking approach. It is not connected to an LLM or external AI agent framework.
+- **Demo acceptance:** Accepting a proposal only updates local demo state. It does not cancel or rebook tickets, process payments, or contact travel providers.
+- **Local persistence:** Data is stored in a JSON file and intended for a single-user demonstration, not concurrent production use.
+- **Test data only:** Do not enter real passenger or payment information.
 
-## Production extensions
+## Future Improvements
 
-For a production-grade system, add authenticated user accounts, a relational database, real provider integrations, event/webhook ingestion, inventory verification, idempotent booking workflows, audit logs, and human approval before booking changes. Keep price, cancellation, and availability claims grounded in provider responses.
+Potential extensions for a production-grade implementation include:
+
+- Authenticated traveller accounts.
+- Relational database integration.
+- Live airline, railway, and hotel provider integrations.
+- Real-time disruption monitoring and event ingestion.
+- Live inventory and price verification.
+- Idempotent booking and rebooking workflows.
+- Audit logging and recovery history.
+- Human approval before booking changes.
+- Integration with external AI models or agent frameworks where appropriate.
+
+## Project Information
+
+| Detail | Description |
+|---|---|
+| Project Name | Wayfinder AI |
+| Domain | Travel Technology |
+| Problem Statement | PS 4.1 |
+| Theme | AI Agent for Travel Disruption Recovery |
+| Project Type | Hackathon Prototype |
+| Backend | Python + Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Data Storage | JSON |
+| Developer | Midhun Raj and project team |
+
+---
+
+<p align="center">
+  <strong>WAYFINDER AI</strong><br>
+  Travel Disruption Recovery<br><br>
+  <em>Helping travellers find their way forward when journeys go off track.</em>
+  <br><br>
+  Developed as a hackathon project.
+</p>
